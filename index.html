@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NayePankh Foundation – Giving Wings to Dreams</title>
+<meta name="description" content="NayePankh Foundation is a UP Govt. registered NGO uplifting underprivileged communities through food, education, healthcare & clothing drives." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #FF6B2C;
+    --saffron-dark: #E85A1E;
+    --saffron-light: #FFF3EE;
+    --sky: #0E6BA8;
+    --sky-light: #E8F4FD;
+    --green: #28A745;
+    --green-light: #EAF7EE;
+    --text-primary: #1A1A1A;
+    --text-secondary: #5A5A6A;
+    --text-muted: #8A8A9A;
+    --border: #E8E8F0;
+    --bg-soft: #FAFAFA;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    --nav-h: 72px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; }
+  .display { font-family: 'Playfair Display', Georgia, serif; }
+  p { color: var(--text-secondary); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1rem, 4vw, 3rem);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+
+  .nav-inner {
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text-primary);
+  }
+  .logo-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--saffron), #FF9A3C);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-text { font-weight: 700; font-size: 1.1rem; }
+  .logo-text span { color: var(--saffron); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 0.25rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text-secondary);
+    font-size: 0.9rem; font-weight: 500;
+    padding: 0.5rem 0.9rem; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); background: var(--saffron-light); }
+  .nav-links a.active { color: var(--saffron); }
+
+  .btn-donate-nav {
+    background: var(--saffron);
+    color: white !important;
+    padding: 0.5rem 1.2rem !important;
+    border-radius: 8px !important;
+  }
+  .btn-donate-nav:hover { background: var(--saffron-dark) !important; color: white !important; }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text-primary); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed;
+    top: var(--nav-h); left: 0; right: 0;
+    background: white; z-index: 999;
+    padding: 1rem 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; text-decoration: none; color: var(--text-primary);
+    font-size: 1rem; font-weight: 500; padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu a:last-child { border-bottom: none; margin-top: 0.5rem; }
+  .mobile-donate {
+    display: block; text-align: center;
+    background: var(--saffron); color: white !important;
+    border-radius: 10px; padding: 0.8rem !important;
+    margin-top: 0.5rem; border-bottom: none !important;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem clamp(1rem, 4vw, 3rem); }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--saffron); background: var(--saffron-light);
+    padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    margin-bottom: 1rem; color: var(--text-primary);
+  }
+  .section-sub {
+    font-size: 1.05rem; max-width: 580px;
+    color: var(--text-secondary); margin-bottom: 3rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; padding: 0;
+    display: flex; align-items: center;
+    background: #0D1117;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80') center/cover no-repeat;
+    opacity: 0.3;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(13,17,23,0.92) 0%, rgba(13,17,23,0.7) 60%, rgba(255,107,44,0.15) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+    padding-top: calc(var(--nav-h) + clamp(2rem,6vw,5rem));
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,107,44,0.15); border: 1px solid rgba(255,107,44,0.4);
+    color: #FF9A3C; font-size: 0.8rem; font-weight: 600;
+    padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #FF9A3C; }
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800; color: white;
+    line-height: 1.1; margin-bottom: 1.5rem;
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-title .accent { color: var(--saffron); }
+  .hero-desc {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.75);
+    max-width: 560px; margin-bottom: 2.5rem; line-height: 1.7;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--saffron); color: white;
+    font-size: 1rem; font-weight: 600; padding: 0.9rem 2rem;
+    border-radius: var(--radius); text-decoration: none;
+    border: none; cursor: pointer; transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary:hover { background: var(--saffron-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,44,0.35); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: white;
+    font-size: 1rem; font-weight: 600; padding: 0.9rem 2rem;
+    border-radius: var(--radius); text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.35); cursor: pointer;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem; max-width: 600px;
+  }
+  .hero-stat { border-left: 2px solid rgba(255,107,44,0.5); padding-left: 1rem; }
+  .hero-stat-num { font-size: 2rem; font-weight: 800; color: white; }
+  .hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg-soft); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-image {
+    border-radius: var(--radius-lg); overflow: hidden;
+    position: relative; aspect-ratio: 4/3;
+    box-shadow: var(--shadow-lg);
+  }
+  .about-image img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    background: white; border-radius: var(--radius);
+    padding: 1rem 1.25rem; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .about-badge-icon { font-size: 1.8rem; }
+  .about-badge-text { font-size: 0.8rem; color: var(--text-secondary); }
+  .about-badge-text strong { display: block; font-size: 1rem; color: var(--text-primary); }
+
+  .about-features { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .feature-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; background: white;
+    border-radius: var(--radius); border: 1px solid var(--border);
+  }
+  .feature-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+  }
+  .feature-icon.orange { background: var(--saffron-light); }
+  .feature-icon.blue { background: var(--sky-light); }
+  .feature-icon.green { background: var(--green-light); }
+  .feature-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; color: var(--text-primary); }
+  .feature-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ── CAUSES / PROGRAMS ── */
+  #programs { background: white; }
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .program-card {
+    border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--border); transition: all 0.3s;
+    background: white;
+  }
+  .program-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .program-img { height: 200px; overflow: hidden; }
+  .program-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .program-card:hover .program-img img { transform: scale(1.05); }
+  .program-body { padding: 1.5rem; }
+  .program-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.75rem;
+  }
+  .tag-food { background: var(--saffron-light); color: var(--saffron); }
+  .tag-edu { background: var(--sky-light); color: var(--sky); }
+  .tag-health { background: var(--green-light); color: var(--green); }
+  .tag-clothing { background: #F3E8FF; color: #7C3AED; }
+  .program-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary); }
+  .program-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+  .program-progress { margin-bottom: 0.5rem; }
+  .progress-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: var(--saffron); }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+  /* ── IMPACT NUMBERS ── */
+  #impact {
+    background: linear-gradient(135deg, #0D1117 0%, #1A2332 100%);
+    color: white; position: relative; overflow: hidden;
+  }
+  #impact::before {
+    content: ''; position: absolute;
+    top: -50%; right: -20%; width: 600px; height: 600px;
+    border-radius: 50%; background: rgba(255,107,44,0.06);
+  }
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; position: relative;
+  }
+  .impact-card {
+    text-align: center; padding: 2rem 1rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s;
+  }
+  .impact-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+  .impact-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .impact-num {
+    font-size: 3rem; font-weight: 800;
+    font-family: 'Playfair Display', serif;
+    color: var(--saffron);
+  }
+  .impact-label { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 0.5rem; }
+
+  /* ── VOLUNTEER JOIN ── */
+  #volunteer { background: var(--bg-soft); }
+  .volunteer-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+  }
+  .volunteer-info { position: sticky; top: calc(var(--nav-h) + 2rem); }
+  .testimonial-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .testimonial {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 1.25rem;
+  }
+  .testimonial-text { font-size: 0.9rem; color: var(--text-secondary); font-style: italic; margin-bottom: 0.75rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--saffron); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .avatar.blue { background: var(--sky); }
+  .avatar.green { background: var(--green); }
+  .author-name { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+  .author-role { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ── FORMS ── */
+  .form-card {
+    background: white; border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary); }
+  .form-sub { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label {
+    display: block; font-size: 0.82rem; font-weight: 600;
+    color: var(--text-secondary); margin-bottom: 0.4rem;
+  }
+  input, textarea, select {
+    width: 100%; padding: 0.75rem 1rem;
+    font-family: inherit; font-size: 0.95rem;
+    border: 1.5px solid var(--border); border-radius: var(--radius);
+    background: var(--bg-soft); color: var(--text-primary);
+    transition: all 0.2s; outline: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--saffron);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255,107,44,0.1);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    width: 100%; padding: 0.9rem;
+    background: var(--saffron); color: white;
+    font-size: 1rem; font-weight: 700;
+    border: none; border-radius: var(--radius);
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover { background: var(--saffron-dark); transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .form-msg {
+    margin-top: 1rem; padding: 0.9rem 1.1rem;
+    border-radius: var(--radius); font-size: 0.9rem;
+    font-weight: 500; display: none;
+  }
+  .form-msg.success { background: var(--green-light); color: #155724; border: 1px solid #C3E6CB; display: block; }
+  .form-msg.error { background: #FDECEC; color: #721C24; border: 1px solid #F5C6CB; display: block; }
+
+  /* ── DONATE SECTION ── */
+  #donate { background: white; }
+  .donate-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;
+  }
+  .donate-info { position: sticky; top: calc(var(--nav-h) + 2rem); }
+  .amount-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1rem;
+  }
+  .amount-btn {
+    padding: 0.75rem; border: 2px solid var(--border);
+    border-radius: var(--radius); background: white;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; color: var(--text-primary); font-family: inherit;
+  }
+  .amount-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+  .amount-btn.selected { border-color: var(--saffron); background: var(--saffron-light); color: var(--saffron); }
+
+  .payment-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+  .payment-opt {
+    padding: 0.75rem; border: 2px solid var(--border);
+    border-radius: var(--radius); background: white;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.9rem; font-weight: 600; color: var(--text-primary);
+  }
+  .payment-opt:hover, .payment-opt.selected {
+    border-color: var(--saffron); background: var(--saffron-light); color: var(--saffron);
+  }
+
+  .trust-badges {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.35rem 0.7rem; border-radius: 20px; border: 1px solid;
+  }
+  .badge.green { color: #15803D; background: #F0FDF4; border-color: #BBF7D0; }
+  .badge.blue { color: #1D4ED8; background: #EFF6FF; border-color: #BFDBFE; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg-soft); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start;
+  }
+  .contact-info { position: sticky; top: calc(var(--nav-h) + 2rem); }
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; background: white;
+    border-radius: var(--radius); border: 1px solid var(--border);
+  }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 10px; background: var(--saffron-light);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .contact-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-value { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+  .contact-value a { color: var(--saffron); text-decoration: none; }
+
+  /* ── SOCIAL ── */
+  .social-links { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+  .social-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0.6rem 1rem; border-radius: var(--radius);
+    text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    border: 1.5px solid var(--border); color: var(--text-secondary);
+    transition: all 0.2s;
+  }
+  .social-link:hover { border-color: var(--saffron); color: var(--saffron); background: var(--saffron-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D1117; color: rgba(255,255,255,0.7);
+    padding: 3rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand .logo { color: white; margin-bottom: 1rem; display: flex; }
+  .footer-desc { font-size: 0.88rem; line-height: 1.7; color: rgba(255,255,255,0.55); }
+  .footer-title { font-size: 0.85rem; font-weight: 700; color: white; margin-bottom: 1rem; letter-spacing: 0.05em; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-links a {
+    text-decoration: none; color: rgba(255,255,255,0.55);
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--saffron); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem; display: flex;
+    justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem; font-size: 0.8rem;
+  }
+  .footer-bottom-links { display: flex; gap: 1.5rem; }
+  .footer-bottom-links a { color: rgba(255,255,255,0.45); text-decoration: none; }
+  .footer-bottom-links a:hover { color: var(--saffron); }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 2rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .tab {
+    padding: 0.75rem 1.25rem; font-size: 0.9rem; font-weight: 600;
+    border: none; background: none; cursor: pointer; color: var(--text-muted);
+    border-bottom: 2px solid transparent; margin-bottom: -2px;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── NOTIFY BAR ── */
+  .notify {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 2000;
+    max-width: 340px;
+  }
+  .notify-toast {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-lg); display: flex; gap: 12px;
+    align-items: flex-start; margin-top: 0.75rem;
+    animation: slideIn 0.3s ease;
+  }
+  .notify-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .notify-body { flex: 1; }
+  .notify-title { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
+  .notify-msg { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+  .notify-close {
+    background: none; border: none; cursor: pointer;
+    font-size: 1rem; color: var(--text-muted); flex-shrink: 0;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── SKILLS CHECKBOXES ── */
+  .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .checkbox-item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .checkbox-item input[type="checkbox"] { width: auto; }
+  .checkbox-item span { font-size: 0.88rem; color: var(--text-secondary); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid, .volunteer-grid, .donate-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .volunteer-info, .donate-info, .contact-info { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 1rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .amount-grid { grid-template-columns: repeat(2, 1fr); }
+    .payment-options { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── ACTIVE NAV SECTION ── */
+  .back-to-top {
+    position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 999;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--saffron); color: white; border: none;
+    font-size: 1.2rem; cursor: pointer; display: none;
+    align-items: center; justify-content: center;
+    box-shadow: var(--shadow); transition: all 0.2s;
+  }
+  .back-to-top:hover { background: var(--saffron-dark); transform: translateY(-2px); }
+  .back-to-top.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <div class="logo-icon">🕊️</div>
+      <div class="logo-text">Naye<span>Pankh</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#donate" class="btn-donate-nav">Donate ❤️</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">Home</a>
+  <a href="#about" onclick="closeMenu()">About Us</a>
+  <a href="#programs" onclick="closeMenu()">Our Programs</a>
+  <a href="#impact" onclick="closeMenu()">Our Impact</a>
+  <a href="#volunteer" onclick="closeMenu()">Volunteer</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#donate" class="mobile-donate" onclick="closeMenu()">Donate Now ❤️</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> UP Govt. & 80G Registered NGO</div>
+    <h1 class="hero-title display">
+      Giving Wings<br>to <span class="accent">Every Dream</span>
+    </h1>
+    <p class="hero-desc">
+      NayePankh Foundation uplifts underprivileged communities across India through food distribution, education, healthcare, and clothing drives. Together, we can break the cycle of poverty.
+    </p>
+    <div class="hero-cta">
+      <a href="#donate" class="btn-primary">❤️ Donate Now</a>
+      <a href="#volunteer" class="btn-secondary">🤝 Join as Volunteer</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="h-stat1">2L+</div>
+        <div class="hero-stat-label">People Helped</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">500+</div>
+        <div class="hero-stat-label">Active Volunteers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-label">Cities Covered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=800&q=80" alt="NayePankh volunteers in action" loading="lazy" />
+        <div class="about-badge">
+          <div class="about-badge-icon">🏆</div>
+          <div class="about-badge-text">
+            <strong>Niti Aayog Affiliated</strong>
+            Since 2021
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title display">Think Global,<br>Act Local</h2>
+        <p class="section-sub">
+          Born during the COVID-19 crisis, NayePankh Foundation grew from a small student initiative into one of India's largest student-led NGOs — with operations spanning Kanpur, Ghaziabad, and beyond.
+        </p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon orange">🍱</div>
+            <div>
+              <div class="feature-title">Free Food Distribution</div>
+              <div class="feature-desc">Daily meals for street children and the homeless across multiple cities.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon blue">📚</div>
+            <div>
+              <div class="feature-title">Education & Skill Training</div>
+              <div class="feature-desc">Free coaching, internships and vocational training for underprivileged youth.</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon green">🩺</div>
+            <div>
+              <div class="feature-title">Health & Hygiene</div>
+              <div class="feature-desc">Distributing sanitary pads and awareness campaigns on personal hygiene.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ── -->
+<section id="programs">
+  <div class="container">
+    <div style="text-align:center">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title display reveal">Our Programs</h2>
+      <p class="section-sub reveal" style="margin:0 auto 3rem">
+        From feeding the hungry to educating the next generation — every initiative creates lasting change.
+      </p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card reveal">
+        <div class="program-img">
+          <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=600&q=80" alt="Food Drive" loading="lazy" />
+        </div>
+        <div class="program-body">
+          <span class="program-tag tag-food">Food</span>
+          <div class="program-title">Hunger Relief Drive</div>
+          <p class="program-desc">Distributing hot meals daily to street children, homeless individuals, and stray animals in need.</p>
+          <div class="program-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+            <div class="progress-label"><span>₹3,90,000 raised</span><span>78%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="program-card reveal">
+        <div class="program-img">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="Education" loading="lazy" />
+        </div>
+        <div class="program-body">
+          <span class="program-tag tag-edu">Education</span>
+          <div class="program-title">Education for All</div>
+          <p class="program-desc">Free tutoring, study materials, and scholarship guidance for children from low-income families.</p>
+          <div class="program-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:62%"></div></div>
+            <div class="progress-label"><span>₹2,48,000 raised</span><span>62%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="program-card reveal">
+        <div class="program-img">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80" alt="Healthcare" loading="lazy" />
+        </div>
+        <div class="program-body">
+          <span class="program-tag tag-health">Health</span>
+          <div class="program-title">Women's Health Initiative</div>
+          <p class="program-desc">Providing sanitary pads and conducting menstrual hygiene awareness campaigns for women and girls.</p>
+          <div class="program-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+            <div class="progress-label"><span>₹1,80,000 raised</span><span>90%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="program-card reveal">
+        <div class="program-img">
+          <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=80" alt="Clothing Drive" loading="lazy" />
+        </div>
+        <div class="program-body">
+          <span class="program-tag tag-clothing">Clothing</span>
+          <div class="program-title">Winter Clothing Drive</div>
+          <p class="program-desc">Collecting and distributing warm clothes and blankets to homeless individuals during winter months.</p>
+          <div class="program-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+            <div class="progress-label"><span>₹82,500 raised</span><span>55%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section id="impact">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3rem">
+      <div class="section-label" style="background:rgba(255,107,44,0.15); color:#FF9A3C">Our Impact</div>
+      <h2 class="section-title display" style="color:white">Numbers That Tell<br>Our Story</h2>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal">
+        <div class="impact-icon">🍽️</div>
+        <div class="impact-num" data-target="200000">0</div>
+        <div class="impact-label">People Fed</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">👨‍🎓</div>
+        <div class="impact-num" data-target="15000">0</div>
+        <div class="impact-label">Students Educated</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🤝</div>
+        <div class="impact-num" data-target="500">0</div>
+        <div class="impact-label">Active Volunteers</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🌆</div>
+        <div class="impact-num" data-target="10">0</div>
+        <div class="impact-label">Cities Reached</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">🧻</div>
+        <div class="impact-num" data-target="50000">0</div>
+        <div class="impact-label">Sanitary Pads Distributed</div>
+      </div>
+      <div class="impact-card reveal">
+        <div class="impact-icon">👗</div>
+        <div class="impact-num" data-target="30000">0</div>
+        <div class="impact-label">Clothes Donated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VOLUNTEER ── -->
+<section id="volunteer">
+  <div class="container">
+    <div class="volunteer-grid">
+      <div class="volunteer-info reveal">
+        <div class="section-label">Get Involved</div>
+        <h2 class="section-title display">Join Our Mission</h2>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem">
+          Whether you have an hour a week or a full internship's worth of time — every contribution matters. Be part of India's largest student-led movement.
+        </p>
+        <div class="trust-badges" style="margin-bottom:1.5rem">
+          <span class="badge green">✓ UP Govt. Registered</span>
+          <span class="badge blue">✓ Niti Aayog Affiliated</span>
+          <span class="badge green">✓ 80G Tax Exempt</span>
+        </div>
+        <div class="testimonial-cards">
+          <div class="testimonial">
+            <div class="testimonial-text">"Volunteering with NayePankh changed my perspective on life. Feeding someone who hasn't eaten in days is truly humbling."</div>
+            <div class="testimonial-author">
+              <div class="avatar">PS</div>
+              <div>
+                <div class="author-name">Priya Sharma</div>
+                <div class="author-role">Volunteer, Kanpur</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-text">"Got real NGO experience, a certificate, and made friendships that'll last a lifetime. Highly recommend everyone to join."</div>
+            <div class="testimonial-author">
+              <div class="avatar blue">AR</div>
+              <div>
+                <div class="author-name">Arjun Rao</div>
+                <div class="author-role">Intern, Ghaziabad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-card">
+          <div class="form-title">Volunteer Application</div>
+          <div class="form-sub">Fill in your details and our team will reach out within 48 hours.</div>
+          <form id="volunteerForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vol-name">Full Name *</label>
+                <input type="text" id="vol-name" name="name" placeholder="Ravi Kumar" required />
+              </div>
+              <div class="form-group">
+                <label for="vol-email">Email Address *</label>
+                <input type="email" id="vol-email" name="email" placeholder="ravi@example.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vol-phone">Phone Number *</label>
+                <input type="tel" id="vol-phone" name="phone" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="form-group">
+                <label for="vol-city">Your City *</label>
+                <input type="text" id="vol-city" name="city" placeholder="Kanpur, UP" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Skills (select all that apply)</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="Teaching"> <span>Teaching / Tutoring</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="Social Media"> <span>Social Media</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="Graphic Design"> <span>Graphic Design</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="Medical"> <span>Medical / Healthcare</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="Photography"> <span>Photography</span></label>
+                <label class="checkbox-item"><input type="checkbox" name="skills" value="Fundraising"> <span>Fundraising</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="vol-avail">Availability</label>
+              <select id="vol-avail" name="availability">
+                <option>Weekends only</option>
+                <option>Weekdays only</option>
+                <option>Flexible / Anytime</option>
+                <option>Online only</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="vol-motivation">Why do you want to volunteer?</label>
+              <textarea id="vol-motivation" name="motivation" placeholder="Tell us what drives you to volunteer..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="volBtn">🤝 Submit Application</button>
+            <div class="form-msg" id="volMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DONATE ── -->
+<section id="donate">
+  <div class="container">
+    <div class="donate-grid">
+      <div class="donate-info reveal">
+        <div class="section-label">Make a Difference</div>
+        <h2 class="section-title display">Your ₹100 Can<br>Change a Life</h2>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem">
+          Every donation goes directly to our ground programs. Your generosity is tax-exempt under 80G of the Indian Income Tax Act.
+        </p>
+        <div style="background:var(--saffron-light); border-radius:var(--radius); padding:1.25rem; margin-bottom:1.5rem; border:1px solid rgba(255,107,44,0.2)">
+          <div style="font-weight:700; color:var(--saffron); margin-bottom:0.75rem">What your donation does:</div>
+          <div style="display:flex; flex-direction:column; gap:0.6rem; font-size:0.9rem; color:var(--text-secondary)">
+            <div>🍱 <strong>₹100</strong> = 2 meals for a street child</div>
+            <div>📚 <strong>₹500</strong> = One month of study materials</div>
+            <div>🧻 <strong>₹200</strong> = Sanitary pads for one woman</div>
+            <div>👗 <strong>₹1,000</strong> = Winter clothes for a family</div>
+          </div>
+        </div>
+        <div class="trust-badges">
+          <span class="badge green">✓ 80G Tax Exempt</span>
+          <span class="badge blue">✓ Transparent Reporting</span>
+          <span class="badge green">✓ 100% to Programs</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-card">
+          <div class="form-title">Make a Donation</div>
+          <div class="form-sub">All donations are secured and tax-deductible under 80G.</div>
+
+          <div class="tabs">
+            <button class="tab active" onclick="switchTab('one-time')">One-Time</button>
+            <button class="tab" onclick="switchTab('monthly')">Monthly</button>
+          </div>
+
+          <div class="tab-pane active" id="tab-one-time">
+            <form id="donateForm">
+              <div class="form-group">
+                <label>Choose Amount</label>
+                <div class="amount-grid">
+                  <button type="button" class="amount-btn" onclick="selectAmount(100)">₹100</button>
+                  <button type="button" class="amount-btn" onclick="selectAmount(500)">₹500</button>
+                  <button type="button" class="amount-btn" onclick="selectAmount(1000)">₹1,000</button>
+                  <button type="button" class="amount-btn" onclick="selectAmount(2000)">₹2,000</button>
+                  <button type="button" class="amount-btn" onclick="selectAmount(5000)">₹5,000</button>
+                  <button type="button" class="amount-btn" onclick="selectAmount(10000)">₹10,000</button>
+                </div>
+                <input type="number" id="donation-amount" name="amount" placeholder="Or enter custom amount (₹)" min="1" />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="don-name">Full Name *</label>
+                  <input type="text" id="don-name" name="name" placeholder="Ananya Verma" required />
+                </div>
+                <div class="form-group">
+                  <label for="don-email">Email *</label>
+                  <input type="email" id="don-email" name="email" placeholder="ananya@email.com" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="don-phone">Phone (for 80G receipt)</label>
+                <input type="tel" id="don-phone" name="phone" placeholder="+91 99999 88888" />
+              </div>
+              <div class="form-group">
+                <label>Payment Method</label>
+                <div class="payment-options">
+                  <button type="button" class="payment-opt selected" onclick="selectPayment('UPI')">📱 UPI / GPay</button>
+                  <button type="button" class="payment-opt" onclick="selectPayment('NetBanking')">🏦 Net Banking</button>
+                  <button type="button" class="payment-opt" onclick="selectPayment('Card')">💳 Debit/Credit Card</button>
+                  <button type="button" class="payment-opt" onclick="selectPayment('Cheque')">📝 Cheque / DD</button>
+                </div>
+                <input type="hidden" id="payment-method" name="paymentMethod" value="UPI" />
+              </div>
+              <div class="form-group">
+                <label for="don-msg">Message (optional)</label>
+                <textarea id="don-msg" name="message" placeholder="Share why you're donating..." style="min-height:70px"></textarea>
+              </div>
+              <button type="submit" class="btn-submit" id="donateBtn">❤️ Donate Securely</button>
+              <div class="form-msg" id="donateMsg"></div>
+            </form>
+          </div>
+
+          <div class="tab-pane" id="tab-monthly">
+            <div style="text-align:center; padding:2rem; color:var(--text-muted)">
+              <div style="font-size:3rem; margin-bottom:1rem">🔄</div>
+              <div style="font-size:1rem; font-weight:600; color:var(--text-primary); margin-bottom:0.5rem">Monthly Donations Coming Soon</div>
+              <p style="font-size:0.9rem">Set up a recurring donation to create sustained impact. We're setting this up — use one-time donation for now.</p>
+              <button class="btn-primary" style="margin-top:1rem" onclick="switchTabBtn('one-time')">Donate One-Time Instead</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title display">We'd Love to<br>Hear From You</h2>
+        <p style="color:var(--text-secondary); margin-bottom:0">
+          Whether you want to collaborate, donate, volunteer, or just say hello — we're always open.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><a href="mailto:contact@nayepankh.com">contact@nayepankh.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value"><a href="tel:+918318500748">+91 83185 00748</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Kanpur, Uttar Pradesh, India</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/nayepankhfoundation" class="social-link" target="_blank" rel="noopener">📸 Instagram</a>
+          <a href="https://www.facebook.com/nayepankhfoundation" class="social-link" target="_blank" rel="noopener">📘 Facebook</a>
+          <a href="https://www.linkedin.com/company/nayepankh" class="social-link" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a href="https://www.youtube.com/@nayepankhfoundation" class="social-link" target="_blank" rel="noopener">▶️ YouTube</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-card">
+          <div class="form-title">Send Us a Message</div>
+          <div class="form-sub">We typically respond within 48 hours on business days.</div>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="con-name">Full Name *</label>
+                <input type="text" id="con-name" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="con-email">Email *</label>
+                <input type="email" id="con-email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="con-phone">Phone</label>
+              <input type="tel" id="con-phone" name="phone" placeholder="+91 ..." />
+            </div>
+            <div class="form-group">
+              <label for="con-subject">Subject</label>
+              <select id="con-subject" name="subject">
+                <option>General Inquiry</option>
+                <option>Donation / Fundraising</option>
+                <option>Volunteer / Internship</option>
+                <option>Partnership / Collaboration</option>
+                <option>Media / Press</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="con-msg">Message *</label>
+              <textarea id="con-msg" name="message" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="contactBtn">✉️ Send Message</button>
+            <div class="form-msg" id="contactMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" style="text-decoration:none; color:white; margin-bottom:1rem">
+          <div class="logo-icon">🕊️</div>
+          <div class="logo-text" style="color:white">Naye<span>Pankh</span></div>
+        </a>
+        <p class="footer-desc">
+          NayePankh Foundation — one of India's largest student-led NGOs, uplifting underprivileged communities through food, education, healthcare, and more.
+        </p>
+        <div class="trust-badges" style="margin-top:1.25rem">
+          <span class="badge green">80G Registered</span>
+          <span class="badge blue">Niti Aayog</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Our Programs</a></li>
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#volunteer">Volunteer</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Our Programs</div>
+        <ul class="footer-links">
+          <li><a href="#programs">Hunger Relief Drive</a></li>
+          <li><a href="#programs">Education for All</a></li>
+          <li><a href="#programs">Women's Health</a></li>
+          <li><a href="#programs">Winter Clothing Drive</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="https://www.instagram.com/nayepankhfoundation" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.facebook.com/nayepankhfoundation" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/company/nayepankh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@nayepankhfoundation" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="http://www.twitter.com/nayepankh" target="_blank" rel="noopener noreferrer">Twitter / X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 NayePankh Foundation. All rights reserved. | contact@nayepankh.com | +91 83185 00748</div>
+      <div class="footer-bottom-links">
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── BACK TO TOP ── -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ── TOAST NOTIFICATIONS ── -->
+<div class="notify" id="notifyContainer"></div>
+
+<script>
+const API = ''; // Same origin — backend serves frontend
+
+// ── NAV SCROLL ──────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+  backToTop.classList.toggle('visible', window.scrollY > 400);
+  highlightNav();
+  revealOnScroll();
+  triggerCounters();
+});
+
+// ── HAMBURGER ──────────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// ── ACTIVE NAV ─────────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+function highlightNav() {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}
+
+// ── SCROLL REVEAL ──────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+function revealOnScroll() {
+  reveals.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 80) el.classList.add('visible');
+  });
+}
+revealOnScroll();
+
+// ── COUNTER ANIMATION ──────────────────────────────────
+let countersStarted = false;
+function triggerCounters() {
+  if (countersStarted) return;
+  const impactSection = document.getElementById('impact');
+  if (!impactSection) return;
+  if (impactSection.getBoundingClientRect().top < window.innerHeight - 100) {
+    countersStarted = true;
+    document.querySelectorAll('.impact-num[data-target]').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const duration = 1800;
+      const start = performance.now();
+      function update(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const val = Math.round(easeOut(t) * target);
+        el.textContent = val >= 1000 ? (val >= 100000 ? (val/100000).toFixed(1)+'L+' : (val/1000).toFixed(0)+'K+') : val + '+';
+        if (t < 1) requestAnimationFrame(update);
+        else el.textContent = target >= 100000 ? (target/100000).toFixed(0)+'L+' : target >= 1000 ? (target/1000)+'K+' : target+'+';
+      }
+      requestAnimationFrame(update);
+    });
+  }
+}
+function easeOut(t) { return 1 - Math.pow(1-t, 3); }
+
+// ── TABS ───────────────────────────────────────────────
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', ['one-time','monthly'][i] === id));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+}
+function switchTabBtn(id) { switchTab(id); }
+
+// ── AMOUNT SELECTOR ────────────────────────────────────
+function selectAmount(val) {
+  document.getElementById('donation-amount').value = val;
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.toggle('selected', parseInt(b.textContent.replace(/[^0-9]/g,'')) === val));
+}
+
+// ── PAYMENT SELECTOR ───────────────────────────────────
+function selectPayment(method) {
+  document.getElementById('payment-method').value = method;
+  document.querySelectorAll('.payment-opt').forEach(b => b.classList.toggle('selected', b.getAttribute('onclick').includes(method)));
+}
+
+// ── TOAST ──────────────────────────────────────────────
+function showToast(icon, title, msg) {
+  const container = document.getElementById('notifyContainer');
+  const toast = document.createElement('div');
+  toast.className = 'notify-toast';
+  toast.innerHTML = `<div class="notify-icon">${icon}</div><div class="notify-body"><div class="notify-title">${title}</div><div class="notify-msg">${msg}</div></div><button class="notify-close" onclick="this.parentElement.remove()">✕</button>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 6000);
+}
+
+// ── API CALL ───────────────────────────────────────────
+async function apiPost(endpoint, data) {
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  return res.json();
+}
+
+// ── DONATE FORM ────────────────────────────────────────
+document.getElementById('donateForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('donateBtn');
+  const msg = document.getElementById('donateMsg');
+  btn.disabled = true; btn.textContent = '⏳ Processing...';
+  msg.className = 'form-msg';
+
+  const data = {
+    name: document.getElementById('don-name').value,
+    email: document.getElementById('don-email').value,
+    phone: document.getElementById('don-phone').value,
+    amount: document.getElementById('donation-amount').value,
+    message: document.getElementById('don-msg').value,
+    paymentMethod: document.getElementById('payment-method').value
+  };
+
+  try {
+    const res = await apiPost('/api/donate', data);
+    if (res.success) {
+      msg.className = 'form-msg success'; msg.textContent = res.message;
+      showToast('❤️', 'Donation Received!', `₹${data.amount} donation by ${data.name}`);
+      e.target.reset();
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    } else {
+      msg.className = 'form-msg error'; msg.textContent = res.message;
+    }
+  } catch {
+    msg.className = 'form-msg error'; msg.textContent = 'Something went wrong. Please try again.';
+  }
+  btn.disabled = false; btn.innerHTML = '❤️ Donate Securely';
+});
+
+// ── VOLUNTEER FORM ─────────────────────────────────────
+document.getElementById('volunteerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('volBtn');
+  const msg = document.getElementById('volMsg');
+  btn.disabled = true; btn.textContent = '⏳ Submitting...';
+  msg.className = 'form-msg';
+
+  const skills = [...document.querySelectorAll('input[name="skills"]:checked')].map(c => c.value);
+  const data = {
+    name: document.getElementById('vol-name').value,
+    email: document.getElementById('vol-email').value,
+    phone: document.getElementById('vol-phone').value,
+    city: document.getElementById('vol-city').value,
+    availability: document.getElementById('vol-avail').value,
+    motivation: document.getElementById('vol-motivation').value,
+    skills
+  };
+
+  try {
+    const res = await apiPost('/api/volunteer', data);
+    if (res.success) {
+      msg.className = 'form-msg success'; msg.textContent = res.message;
+      showToast('🤝', 'Application Received!', `Welcome, ${data.name}!`);
+      e.target.reset();
+    } else {
+      msg.className = 'form-msg error'; msg.textContent = res.message;
+    }
+  } catch {
+    msg.className = 'form-msg error'; msg.textContent = 'Something went wrong. Please try again.';
+  }
+  btn.disabled = false; btn.innerHTML = '🤝 Submit Application';
+});
+
+// ── CONTACT FORM ───────────────────────────────────────
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('contactBtn');
+  const msg = document.getElementById('contactMsg');
+  btn.disabled = true; btn.textContent = '⏳ Sending...';
+  msg.className = 'form-msg';
+
+  const data = {
+    name: document.getElementById('con-name').value,
+    email: document.getElementById('con-email').value,
+    phone: document.getElementById('con-phone').value,
+    subject: document.getElementById('con-subject').value,
+    message: document.getElementById('con-msg').value
+  };
+
+  try {
+    const res = await apiPost('/api/contact', data);
+    if (res.success) {
+      msg.className = 'form-msg success'; msg.textContent = res.message;
+      showToast('✉️', 'Message Sent!', 'We\'ll get back to you soon.');
+      e.target.reset();
+    } else {
+      msg.className = 'form-msg error'; msg.textContent = res.message;
+    }
+  } catch {
+    msg.className = 'form-msg error'; msg.textContent = 'Something went wrong. Please try again.';
+  }
+  btn.disabled = false; btn.innerHTML = '✉️ Send Message';
+});
+</script>
+</body>
+</html>
